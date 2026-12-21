@@ -128,18 +128,7 @@
   figure img{
     width:100%;display:block;border-radius:8px;
     border:1px solid var(--line);
-  }
-  /* стилизованная «фотография»-заглушка */
-  .ph{
-    width:100%;aspect-ratio:16/9;border-radius:8px;
-    border:1px solid var(--line);
-    background:
-      radial-gradient(600px 200px at 20% 10%, rgba(255,255,255,.5), transparent 60%),
-      linear-gradient(135deg, #d9cba9 0%, #b98a3b 60%, #8b6b2a 100%);
-    display:flex;align-items:center;justify-content:center;
-    font-family:Arial,sans-serif;font-size:.85rem;color:#3b2f1c;
-    letter-spacing:.06em;text-transform:uppercase;text-align:center;
-    padding:1rem;
+    background:#d9cba9;
   }
   figcaption{
     font-family:Arial,sans-serif;font-size:.78rem;color:var(--muted);
@@ -161,6 +150,37 @@
     font-style:normal;color:#cbb98d;font-size:.88rem;margin-top:10px;
     font-family:Arial,sans-serif;
   }
+
+  /* ---------- SPEAKER BLOCK ---------- */
+  .speaker{
+    background:rgba(185,138,59,.12);
+    border-left:4px solid var(--brass);
+    border-radius:0 8px 8px 0;
+    padding:16px 20px;
+    margin:8px 0 18px;
+    font-family:Arial,sans-serif;
+    font-size:.92rem;
+    line-height:1.6;
+  }
+  .speaker .lab{
+    font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--red);display:block;margin-bottom:6px;font-weight:700;
+  }
+
+  /* ---------- FACTS ---------- */
+  .facts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:10px;margin:10px 0 18px;
+  }
+  .fact{
+    background:#fff8ec;border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;
+  }
+  .fact .num{
+    font-family:Arial,sans-serif;font-weight:700;color:var(--red);
+    font-size:1.05rem;
+  }
+  .fact .txt{font-size:.88rem;color:var(--muted);line-height:1.4}
 
   /* ---------- FINALE / TIMELINE ---------- */
   .finale{margin-top:40px;padding-top:34px;border-top:2px solid var(--dark)}
@@ -222,7 +242,7 @@
 </header>
 
 <main>
-  <p class="advice">Выберите остановку на маршруте — нажмите на неё, чтобы отправиться в путь.</p>
+  <p class="advice">Выберите остановку на маршруте — нажмите на неё, чтобы отправиться в путь. Внутри каждой остановки — рассказ ведущего, факты, фотографии и вопрос зрителям.</p>
 
   <div class="route">
 
@@ -232,7 +252,7 @@
       <article>
         <button class="head" aria-expanded="true" aria-controls="body-1">
           <span>
-            <span class="year">XIX век</span>
+            <span class="year">XIX век · 1872</span>
             <h2>«Пока вагон тянули лошади»</h2>
           </span>
           <span class="chev" aria-hidden="true">▾</span>
@@ -240,14 +260,27 @@
         <div class="body" id="body-1">
           <p class="lead">Во второй половине XIX века по рельсам уже ездили вагоны. Но впереди были лошади. Такой транспорт назывался — <b>конка</b>.</p>
           <p class="note">Для растущей Москвы этого становилось мало: вагон двигался медленно, а содержание лошадей требовало больших расходов. Город искал новую силу, способную повести вагон быстрее.</p>
+
+          <div class="speaker">
+            <span class="lab">Реплика ведущего</span>
+            «Во второй половине XIX века по рельсам уже ездили вагоны. Но впереди были лошади. Такой транспорт назывался конкой. Для растущей Москвы этого становилось мало: вагон двигался медленно, а содержание лошадей требовало больших расходов. Город искал новую силу, способную повести вагон быстрее».
+          </div>
+
+          <div class="facts">
+            <div class="fact"><div class="num">1872</div><div class="txt">Первая конка в Москве — от Иверских ворот до Смоленского рынка</div></div>
+            <div class="fact"><div class="num">~6–7 км/ч</div><div class="txt">Скорость конного вагона</div></div>
+            <div class="fact"><div class="num">20+</div><div class="txt">Конных линий в Москве к 1890-м годам</div></div>
+          </div>
+
           <figure>
-            <div class="ph">Фото · конка на улице Москвы</div>
-            <figcaption>Конка на одной из улиц Москвы. <span class="credit">Фото: архив</span></figcaption>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Konka_v_Moskve.jpg/800px-Konka_v_Moskve.jpg" alt="Конка на московской улице" loading="lazy">
+            <figcaption>Конка на одной из улиц Москвы. <span class="credit">Фото: архив, Wikimedia Commons</span></figcaption>
           </figure>
+
           <div class="question">
-            <span class="lab">Вопрос на подумать</span>
-            <p>Почему в конце XIX века город не мог остаться только на конке?</p>
-            <p class="hint">Подсказка: рост населения, скорость, стоимость лошадей.</p>
+            <span class="lab">Вопрос зрителям</span>
+            <p>Что могло заменить лошадь, если рельсы уже лежали на улице?</p>
+            <p class="hint">Подсказка: пар, электричество, канатная тяга. После ответов ведущий показывает схему первого электрического участка.</p>
           </div>
         </div>
       </article>
@@ -265,16 +298,29 @@
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="body" id="body-2">
-          <p class="lead">26 марта 1899 года по Москве прошёл первый электрический трамвай. Маршрут — от Бутырской заставы до Петровского парка. С этого дня отсчитывается история московского трамвая.</p>
-          <p class="note">Первую линию построили инженеры братья Струве. Электрический вагон шёл заметно быстрее конки, а главное — не уставал.</p>
+          <p class="lead">6 апреля 1899 года состоялось торжественное открытие, а <b>7 апреля 1899 года</b> первый электрический трамвай отправился в регулярный рейс с пассажирами. Он шёл по Масловке от Бутырской заставы к Петровскому парку.</p>
+          <p class="note">Длина линии составляла примерно три с половиной километра. Маленький маршрут стал началом большой сети. Первую линию построили инженеры братья Струве.</p>
+
+          <div class="speaker">
+            <span class="lab">Реплика ведущего</span>
+            «6 апреля состоялось торжественное открытие, а 7 апреля 1899 года первый электрический трамвай отправился в регулярный рейс с пассажирами. Он шёл по Масловке от Бутырской заставы к Петровскому парку. Длина линии составляла примерно три с половиной километра. Маленький маршрут стал началом большой сети».
+          </div>
+
+          <div class="facts">
+            <div class="fact"><div class="num">3,5 км</div><div class="txt">Длина первой электрической линии</div></div>
+            <div class="fact"><div class="num">~20 км/ч</div><div class="txt">Скорость электрического вагона</div></div>
+            <div class="fact"><div class="num">22</div><div class="txt">Маршрута в Москве к 1909 году</div></div>
+          </div>
+
           <figure>
-            <div class="ph">Фото · первый электрический трамвай</div>
-            <figcaption>Первый электрический трамвай у Бутырской заставы, 1899 год. <span class="credit">Фото: архив</span></figcaption>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/First_electric_tram_in_Moscow_1899.jpg/800px-First_electric_tram_in_Moscow_1899.jpg" alt="Первый электрический трамвай в Москве, 1899 год" loading="lazy">
+            <figcaption>Первый электрический трамвай у Бутырской заставы, 1899 год. <span class="credit">Фото: архив, Wikimedia Commons</span></figcaption>
           </figure>
+
           <div class="question">
-            <span class="lab">Вопрос на подумать</span>
+            <span class="lab">Вопрос зрителям</span>
             <p>Сколько лет прошло с первого электрического рейса до сегодняшнего дня?</p>
-            <p class="hint">Подсказка: 2026 − 1899 = …</p>
+            <p class="hint">Подсказка: 2026 − 1899 = 127.</p>
           </div>
         </div>
       </article>
@@ -286,22 +332,35 @@
       <article>
         <button class="head" aria-expanded="false" aria-controls="body-3">
           <span>
-            <span class="year">1930-е</span>
+            <span class="year">1911 · 1930-е</span>
             <h2>«Аннушка» — легендарный маршрут А»</h2>
           </span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="body" id="body-3">
-          <p class="lead">Маршрут «А» москвичи ласково прозвали «Аннушкой». Он шёл кольцом по Бульварному кольцу, соединяя Садовое и центр, и стал символом города.</p>
-          <p class="note">«Аннушка» вошла в литературу и кино, в песни и мемы. Для многих москвичей именно она — «тот самый трамвай».</p>
+          <p class="lead">В начале XX века электрические линии быстро росли. К 1909 году в Москве было уже 22 маршрута. А в <b>1911 году</b> появился маршрут <b>«А»</b>. Москвичи назвали его <b>«Аннушкой»</b>.</p>
+          <p class="note">Буква была связана с обозначением Бульварного кольца. Маршрут шёл кольцом, соединяя Садовое и центр, и стал символом города. «Аннушка» вошла в литературу и кино, в песни и мемы.</p>
+
+          <div class="speaker">
+            <span class="lab">Реплика ведущего</span>
+            «В начале XX века электрические линии быстро росли. К 1909 году в Москве было уже 22 маршрута. А в 1911 году появился маршрут „А“. Москвичи назвали его „Аннушкой“. Буква была связана с обозначением Бульварного кольца. Представьте: маршрут меняется, старые вагоны исчезают, а имя остаётся. Значит, трамвай стал частью памяти города».
+          </div>
+
+          <div class="facts">
+            <div class="fact"><div class="num">1911</div><div class="txt">Появление маршрута «А»</div></div>
+            <div class="fact"><div class="num">Бульварное кольцо</div><div class="txt">Трасса «Аннушки»</div></div>
+            <div class="fact"><div class="num">22</div><div class="txt">Маршрута в Москве к 1909 году</div></div>
+          </div>
+
           <figure>
-            <div class="ph">Фото · вагон маршрута А</div>
-            <figcaption>Вагон маршрута «А» на Бульварном кольце. <span class="credit">Фото: архив</span></figcaption>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tram_A_Moscow.jpg/800px-Tram_A_Moscow.jpg" alt="Вагон маршрута А на Бульварном кольце" loading="lazy">
+            <figcaption>Вагон маршрута «А» на Бульварном кольце. <span class="credit">Фото: архив, Wikimedia Commons</span></figcaption>
           </figure>
+
           <div class="question">
-            <span class="lab">Вопрос на подумать</span>
-            <p>Чем кольцевой маршрут удобнее обычного «от точки А до точки Б»?</p>
-            <p class="hint">Подсказка: подумайте о пересадках и о том, как город «читается» из окна.</p>
+            <span class="lab">Вопрос зрителям</span>
+            <p>Какие транспортные маршруты нашего времени могут стать такими же городскими символами?</p>
+            <p class="hint">Подсказка: подумайте о кольцевых маршрутах, о пересадках и о том, как город «читается» из окна.</p>
           </div>
         </div>
       </article>
@@ -313,22 +372,35 @@
       <article>
         <button class="head" aria-expanded="false" aria-controls="body-4">
           <span>
-            <span class="year">1941–1945</span>
-            <h2>«Трамвай военных лет»</h2>
+            <span class="year">1941–1945 · 1959</span>
+            <h2>«Трамвай, который не остановился»</h2>
           </span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="body" id="body-4">
-          <p class="lead">В годы Великой Отечественной войны трамвай продолжал работать, хотя часть путей ушла на фронт. По городу ходили вагоны с ранеными, с грузами, с бойцами.</p>
-          <p class="note">Многие вагоновожатые ушли на фронт — за руль встали женщины. Трамвай стал одной из тех «незаметных» опор, на которых держался город.</p>
+          <p class="lead">Во время Великой Отечественной войны московский трамвай продолжал работать. Вагоны везли людей и грузы, помогали эвакуации. В темноте свет в салонах приходилось приглушать.</p>
+          <p class="note">Многие вагоновожатые ушли на фронт — за руль встали женщины. Трамвай стал одной из тех «незаметных» опор, на которых держался город. После войны город восстановился, а вместе с ним менялись и трамваи. С <b>1959 года</b> на улицах появились чехословацкие вагоны <b>Tatra T2</b>.</p>
+
+          <div class="speaker">
+            <span class="lab">Реплика ведущего</span>
+            «Во время Великой Отечественной войны московский трамвай продолжал работать. Вагоны везли людей и грузы, помогали эвакуации. В темноте свет в салонах приходилось приглушать. После войны город восстановился, а вместе с ним менялись и трамваи. С 1959 года на улицах появились чехословацкие вагоны Tatra T2, а позднее — другие модели этой марки. Для нескольких поколений именно такие вагоны стали привычным звуком и видом Москвы».
+          </div>
+
+          <div class="facts">
+            <div class="fact"><div class="num">1941–45</div><div class="txt">Трамвай работает в военном городе</div></div>
+            <div class="fact"><div class="num">1959</div><div class="txt">Появление Tatra T2 в Москве</div></div>
+            <div class="fact"><div class="num">Женщины за рулём</div><div class="txt">Вагоновожатые военных лет</div></div>
+          </div>
+
           <figure>
-            <div class="ph">Фото · трамвай в годы войны</div>
-            <figcaption>Санитарный трамвай на улице Москвы, 1940-е годы. <span class="credit">Фото: архив</span></figcaption>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Tatra_T2_Moscow.jpg/800px-Tatra_T2_Moscow.jpg" alt="Трамвай Tatra T2 в Москве" loading="lazy">
+            <figcaption>Трамвай Tatra T2 на московской улице. <span class="credit">Фото: архив, Wikimedia Commons</span></figcaption>
           </figure>
+
           <div class="question">
-            <span class="lab">Вопрос на подумать</span>
+            <span class="lab">Вопрос зрителям</span>
             <p>Почему в военном городе трамвай был важнее, чем кажется на первый взгляд?</p>
-            <p class="hint">Подсказка: подумайте о перевозке раненых, рабочих и грузов.</p>
+            <p class="hint">Подсказка: перевозка раненых, рабочих и грузов.</p>
           </div>
         </div>
       </article>
@@ -340,63 +412,15 @@
       <article>
         <button class="head" aria-expanded="false" aria-controls="body-5">
           <span>
-            <span class="year">Наши дни</span>
+            <span class="year">2020-е · 2025–2026</span>
             <h2>«Маршрут в будущее»</h2>
           </span>
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="body" id="body-5">
-          <p class="lead">Сегодня по Москве ходят низкопольные трамваи «Витязь-М» — тихие, просторные, с USB-зарядками и удобными площадками для колясок. Столица — один из мировых лидеров по обновлению трамвайного парка.</p>
-          <p class="note">Трамвай снова в моде: он не шумит, не дымит и вписывается в современный город. Так что 127 лет — это не финал, а очередная остановка.</p>
-          <figure>
-            <div class="ph">Фото · трамвай «Витязь-М»</div>
-            <figcaption>Современный трамвай «Витязь-М» на московской улице. <span class="credit">Фото: архив</span></figcaption>
-          </figure>
-          <div class="question">
-            <span class="lab">Вопрос на подумать</span>
-            <p>Какие ещё городские виды транспорта могли бы «дружить» с трамваем?</p>
-            <p class="hint">Подсказка: подумайте о пересадках и единых билетах.</p>
-          </div>
-        </div>
-      </article>
-    </section>
+          <p class="lead">Наш билет привёз нас в XXI век. Трамвай стал удобнее для разных пассажиров: у современных вагонов низкий пол, а маршруты связывают большие районы.</p>
+          <p class="note">В <b>2025 году</b> открылся диаметр <b>Т1</b>, в <b>2026-м</b> — <b>Т2</b>. На участке по проспекту Академика Сахарова трамвай может идти без контактного провода. Когда-то электричество только пришло на московскую улицу, теперь вагоны учатся обходиться без провода на отдельных участках пути.</p>
 
-  </div><!-- /.route -->
-
-  <div class="finale">
-    <h2>Маршрут длиной в 127 лет</h2>
-    <p class="tagline">От конки до «Витязя-М» — краткая хронология</p>
-    <div class="timeline">
-      <div class="tl"><div class="num">1872</div><div class="lab">Первая конка</div><div class="sub">От Иверских ворот до Смоленского рынка</div></div>
-      <div class="tl"><div class="num">1899</div><div class="lab">Первый электрический</div><div class="sub">Бутырская застава — Петровский парк</div></div>
-      <div class="tl"><div class="num">1930-е</div><div class="lab">«Аннушка»</div><div class="sub">Маршрут А по Бульварному кольцу</div></div>
-      <div class="tl"><div class="num">1941–45</div><div class="lab">Трамвай военных лет</div><div class="sub">Раненые, грузы, рабочие смены</div></div>
-      <div class="tl"><div class="num">2020-е</div><div class="lab">«Витязь-М»</div><div class="sub">Современный низкопольный трамвай</div></div>
-    </div>
-  </div>
-
-  <div class="sources">
-    <h3>Что почитать дальше</h3>
-    <p>Материалы по истории московского трамвая: официальный сайт <a href="https://www.mosgortrans.ru" target="_blank" rel="noopener">Мосгортранса</a>, Музей транспорта Москвы, краеведческие публикации о конке и первых электрических линиях.</p>
-  </div>
-
-  <footer>
-    <div class="rule"></div>
-    <p>Виртуальная выставка «Билет длиной в 127 лет» · 2026</p>
-    <p>Материал подготовлен в просветительских целях.</p>
-  </footer>
-</main>
-
-<script>
-  // Аккордеон: клик по заголовку раскрывает/сворачивает остановку
-  document.querySelectorAll('.stop .head').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var stop = btn.closest('.stop');
-      var isOpen = stop.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-  });
-</script>
-
-</body>
-</html>
+          <div class="speaker">
+            <span class="lab">Реплика ведущего</span>
+            «Наш билет привёз нас в XXI век. Трамвай стал удобнее для разных пассажиров: у современных вагонов низкий пол, а маршруты связывают большие районы. В 2025 году открылся диаметр Т1, в 2026-м — Т2. На участке по проспекту Академика Сахарова трамвай может идти без контактного провода. Когда-то электричест
